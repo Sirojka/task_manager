@@ -42,7 +42,9 @@ class Task(Base):
     assignee_id: Mapped[int | None] = mapped_column(ForeignKey('users.id'), nullable=True, index=True)
     creator: Mapped['User'] = relationship(back_populates='created_tasks', foreign_keys=[creator_id])
     assignee: Mapped['User | None'] = relationship(back_populates='assigned_tasks', foreign_keys=[assignee_id])
-    comments: Mapped[list['Comment']] = relationship(back_populates='task', cascade='all, delete-orphan')
+    comments: Mapped[list['Comment']] = relationship(back_populates='task',
+                                                     cascade='all,delete-orphan',
+                                                     lazy='selectin')
 
 
 class Comment(Base):
