@@ -6,7 +6,7 @@ from app.api.users import router as users_router
 from app.api.comments import router as comments_router
 
 
-app = FastAPI(title='Task Manager API',  description='API for managing tasks, users and comments', version='0.1.5')
+app = FastAPI(title='Task Manager API',  description='API for managing tasks, users and comments', version='0.2.0')
 
 
 app.include_router(auth_router)
