@@ -3,6 +3,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.db.models import TaskStatus
+from app.schemas.comment import CommentRead
 
 
 class TaskCreate(BaseModel):
@@ -31,3 +32,4 @@ class TaskRead(BaseModel):
     due_date: datetime | None
     creator_id: int
     assignee_id: int | None
+    comments: list[CommentRead] = Field(default_factory=list)
