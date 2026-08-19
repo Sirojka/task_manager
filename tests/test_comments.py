@@ -29,6 +29,7 @@ def test_create_comment(client):
     assert data['author_id'] == 1
     assert data['task_id'] == task_id
 
+
 def test_create_comment_for_nonexistent_task(client):
     response = register_user(client, 'elon', 'elon@example.com')
 
@@ -45,6 +46,7 @@ def test_create_comment_for_nonexistent_task(client):
 
     assert response.status_code == 404
     assert response.json()['detail'] == 'Task not found'
+
 
 def test_get_comments(client):
     response = register_user(client, 'elon', 'elon@example.com')
@@ -78,6 +80,7 @@ def test_get_comments(client):
     assert data[0]['text'] == 'First comment'
     assert data[1]['text'] == 'Second comment'
 
+
 def test_delete_comment(client):
     response = register_user(client, 'elon', 'elon@example.com')
 
@@ -108,6 +111,7 @@ def test_delete_comment(client):
 
     assert response.status_code == 200
     assert response.json() == []
+
 
 def test_another_user_cannot_delete_comment(client):
     response = register_user(client, 'elon', 'elon@example.com')
@@ -145,6 +149,7 @@ def test_another_user_cannot_delete_comment(client):
                              headers={'Authorization': f'Bearer {elon_token}'})
 
     assert response.status_code == 403
+
 
 def test_delete_task_deletes_comments(client):
     response = register_user(client, 'elon', 'elon@example.com')

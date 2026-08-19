@@ -6,6 +6,7 @@ def register_user(client, username: str, email: str, password: str = 'password12
 
     return response
 
+
 def login_user(client, username: str, password: str = 'password123') -> Any:
     response = client.post('/auth/login', data={'username': username, 'password': password})
 

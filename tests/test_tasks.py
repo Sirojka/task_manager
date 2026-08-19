@@ -26,6 +26,7 @@ def test_create_task(client):
     assert data['creator_id'] == 1
     assert data['assignee_id'] is None
 
+
 def test_create_task_with_assignee(client):
     response = register_user(client, 'elon', 'elon@example.com')
 
@@ -48,6 +49,7 @@ def test_create_task_with_assignee(client):
     assert response.json()['creator_id'] == 1
     assert response.json()['assignee_id'] == 2
 
+
 def test_create_task_with_nonexistent_assignee(client):
     response = register_user(client, 'elon', 'elon@example.com')
 
@@ -64,6 +66,7 @@ def test_create_task_with_nonexistent_assignee(client):
 
     assert response.status_code == 404
     assert response.json()['detail'] == 'Assignee not found'
+
 
 def test_get_task(client):
     response = register_user(client, 'elon', 'elon@example.com')
@@ -86,6 +89,7 @@ def test_get_task(client):
     assert response.status_code == 200
     assert response.json()['id'] == task_id
 
+
 def test_update_task(client):
     response = register_user(client, 'elon', 'elon@example.com')
 
@@ -107,6 +111,7 @@ def test_update_task(client):
 
     assert response.status_code == 200
     assert response.json()['title'] == 'New title'
+
 
 def test_assignee_cannot_update_task(client):
     response = register_user(client, 'elon', 'elon@example.com')
@@ -138,6 +143,7 @@ def test_assignee_cannot_update_task(client):
                             json={'title': 'Hacked title'})
 
     assert response.status_code == 403
+
 
 def test_assignee_can_complete_task(client):
     response = register_user(client, 'elon', 'elon@example.com')
