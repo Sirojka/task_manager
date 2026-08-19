@@ -175,3 +175,35 @@ def test_assignee_can_complete_task(client):
 
     assert response.status_code == 200
     assert response.json()['status'] == 'completed'
+
+
+def test_get_task_includes_comments(client):
+    response = register_user(client, 'elon', 'elon@example.com')
+
+    assert response.status_code == 201
+
+    response = login_user(client, 'elon')
+
+    assert response.status_code == 200
+
+    token = response.json()['access_token']
+
+    task_response = client.post('/tasks/', headers={'Authorization': f'Bearer {token}'},
+                                json={'title': 'Test task'})
+
+    task_id = task_response.json()['id']
+
+    client.post(f'/tasks/{task_id}/comments/', headers={'Authorization': f'Bearer {token}'},
+                json={'text': 'First comment'})
+    client.post(f'/tasks/{task_id}/comments/', headers={'Authorization': f'Bearer {token}'},
+                json={'text': 'Second comment'})
+
+    response = client.get(f'/tasks/{task_id}', headers={'Authorization': f'Bearer {token}'})
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert len(data['comments']) == 2
+    assert data['comments'][0]['text'] == 'First comment'
+    assert data['comments'][1]['text'] == 'Second comment'
